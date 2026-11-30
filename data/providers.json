@@ -1,0 +1,57 @@
+[
+  {
+    "id":"p1","name":"NovaCare Medical Center","type":"Hospital","city":"Islamabad","area":"F-8","rating":4.8,"reviews":426,"distanceKm":2.4,"lat":33.7077,"lng":73.0501,
+    "services":[
+      {"name":"General Consultation","price":2500,"oldPrice":3200,"duration":"30 min"},
+      {"name":"CBC Blood Test","price":1400,"oldPrice":1900,"duration":"20 min"},
+      {"name":"Ultrasound Abdomen","price":4200,"oldPrice":5200,"duration":"35 min"},
+      {"name":"ECG","price":1800,"oldPrice":2400,"duration":"20 min"}
+    ],
+    "specialties":["General Medicine","Cardiology","Radiology"],
+    "nextAvailable":"Today, 4:30 PM"
+  },
+  {
+    "id":"p2","name":"MediPoint Clinic","type":"Clinic","city":"Islamabad","area":"Blue Area","rating":4.6,"reviews":318,"distanceKm":3.1,"lat":33.7100,"lng":73.0551,
+    "services":[
+      {"name":"General Consultation","price":1800,"oldPrice":2600,"duration":"25 min"},
+      {"name":"CBC Blood Test","price":1200,"oldPrice":1600,"duration":"15 min"},
+      {"name":"Ultrasound Abdomen","price":3900,"oldPrice":4900,"duration":"30 min"},
+      {"name":"ECG","price":1600,"oldPrice":2100,"duration":"20 min"}
+    ],
+    "specialties":["Family Medicine","Diagnostics","Women Health"],
+    "nextAvailable":"Today, 5:15 PM"
+  },
+  {
+    "id":"p3","name":"HealthBridge Diagnostics","type":"Diagnostic Center","city":"Islamabad","area":"G-8","rating":4.7,"reviews":501,"distanceKm":4.6,"lat":33.6862,"lng":73.0447,
+    "services":[
+      {"name":"CBC Blood Test","price":950,"oldPrice":1500,"duration":"15 min"},
+      {"name":"Ultrasound Abdomen","price":3500,"oldPrice":4700,"duration":"30 min"},
+      {"name":"ECG","price":1450,"oldPrice":2200,"duration":"20 min"},
+      {"name":"Chest X-Ray","price":2200,"oldPrice":3000,"duration":"20 min"}
+    ],
+    "specialties":["Laboratory","Radiology","Cardiac Diagnostics"],
+    "nextAvailable":"Tomorrow, 9:00 AM"
+  },
+  {
+    "id":"p4","name":"Prime Health Hospital","type":"Hospital","city":"Rawalpindi","area":"Saddar","rating":4.5,"reviews":274,"distanceKm":11.8,"lat":33.5973,"lng":73.0479,
+    "services":[
+      {"name":"General Consultation","price":2200,"oldPrice":3000,"duration":"30 min"},
+      {"name":"CBC Blood Test","price":1100,"oldPrice":1700,"duration":"20 min"},
+      {"name":"Chest X-Ray","price":2000,"oldPrice":2900,"duration":"20 min"},
+      {"name":"Dental Checkup","price":1500,"oldPrice":2300,"duration":"30 min"}
+    ],
+    "specialties":["General Medicine","Dental","Emergency"],
+    "nextAvailable":"Tomorrow, 11:30 AM"
+  },
+  {
+    "id":"p5","name":"WellSpring Specialist Clinic","type":"Clinic","city":"Islamabad","area":"F-10","rating":4.9,"reviews":192,"distanceKm":5.3,"lat":33.6946,"lng":72.9988,
+    "services":[
+      {"name":"General Consultation","price":3000,"oldPrice":3800,"duration":"35 min"},
+      {"name":"Dental Checkup","price":1800,"oldPrice":2600,"duration":"30 min"},
+      {"name":"ECG","price":1900,"oldPrice":2500,"duration":"20 min"},
+      {"name":"Ultrasound Abdomen","price":4400,"oldPrice":5600,"duration":"35 min"}
+    ],
+    "specialties":["Internal Medicine","Cardiology","Dental"],
+    "nextAvailable":"Today, 6:00 PM"
+  }
+]

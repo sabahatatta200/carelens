@@ -1,0 +1,18 @@
+services:
+  carelens:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: carelens-app
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+    volumes:
+      - carelens-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  carelens-data:
+    name: carelens-data

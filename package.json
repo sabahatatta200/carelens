@@ -1,0 +1,9 @@
+{
+  "name": "carelens-easy-fullstack",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Easy full-stack CareLens healthcare locator, price comparison, booking and care-routing guide for Pakistan",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

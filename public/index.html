@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareLens — Compare Care, Find Nearby Help</title>
+  <meta name="description" content="Portfolio demo project by Sabahat Atta: compare sample healthcare prices, find nearby hospitals and doctors in Pakistan, book demo appointments, and use a care routing guide. Not a real medical service." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brandmark">C</span><span>CareLens</span></a>
+    <nav>
+      <a href="#compare">Compare</a><a href="#live-care">Live Nearby</a><a href="#care-guide">Care Guide</a><a href="#providers">Demo Providers</a><a href="#dashboard">My Care</a>
+    </nav>
+    <button id="loginOpen" class="btn btn-soft">Demo Login</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Healthcare navigation for Pakistan</span>
+        <h1>Compare care. Find nearby help. Know where to start.</h1>
+        <p>Compare sample medical prices, discover live nearby hospitals, clinics and doctor practices, and use the Care Guide to identify the right type of care and specialist to contact.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#live-care">Find nearby care</a><a class="btn btn-outline" href="#care-guide">Ask Care Guide</a></div>
+        <div class="trust-row"><span>✓ Live location search</span><span>✓ Specialist routing</span><span>✓ PM&DC verification link</span></div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="/assets/hero-clinic.png" alt="Doctor helping a patient review healthcare information" />
+        <div class="saving-card"><strong>Find the right starting point</strong><span>Nearby search uses live map data; Care Guide gives routing guidance, not a diagnosis.</span></div>
+      </div>
+    </section>
+
+    <section id="compare" class="section compare-section">
+      <div class="section-head"><div><span class="eyebrow">Price comparison demo</span><h2>What care do you need?</h2></div><p>Compare sample prices before booking. These prices are portfolio/demo data, not live hospital tariffs.</p></div>
+      <div id="serviceChips" class="chips"></div>
+      <div id="compareResults" class="compare-grid"></div>
+    </section>
+
+    <section id="live-care" class="section live-section">
+      <div class="section-head live-head">
+        <div><span class="eyebrow">Live Pakistan healthcare locator</span><h2>Hospitals, clinics and doctors near you.</h2><p class="muted section-copy">Use your current location or search a Pakistani city/area. Live results come from OpenStreetMap healthcare data and may be incomplete.</p></div>
+        <a class="verify-link" href="https://pmdc.pk/" target="_blank" rel="noopener">Verify a doctor on PM&DC ↗</a>
+      </div>
+      <div class="locator-panel">
+        <div class="locator-controls">
+          <button id="useLocationBtn" class="btn btn-primary">Use my location</button>
+          <div class="or">or</div>
+          <div class="city-control"><input id="liveCity" placeholder="e.g. F-8 Islamabad, Lahore, Karachi"/><button id="citySearchBtn" class="btn btn-outline">Find area</button></div>
+          <select id="kindFilter" aria-label="Facility type">
+            <option value="all">All healthcare</option><option value="hospital">Hospitals</option><option value="clinic">Clinics</option><option value="doctor">Doctors / practices</option><option value="dentist">Dentists</option><option value="pharmacy">Pharmacies</option><option value="laboratory">Laboratories</option>
+          </select>
+          <select id="radiusFilter" aria-label="Search radius"><option value="5000">5 km</option><option value="10000">10 km</option><option value="15000" selected>15 km</option><option value="25000">25 km</option></select>
+        </div>
+        <div id="locationChoices" class="location-choices"></div>
+        <div id="liveStatus" class="live-status">Choose your location to load nearby healthcare facilities.</div>
+      </div>
+      <div id="liveResults" class="live-grid"></div>
+      <p class="data-note">Live facility data is location data, not a quality ranking. Doctor names, specialties and opening hours can be missing or outdated. Verify practitioner registration and qualifications with the Pakistan Medical & Dental Council before relying on a listing.</p>
+    </section>
+
+    <section id="care-guide" class="section guide-section">
+      <div class="section-head guide-head">
+        <div><span class="eyebrow">CareLens Care Guide Agent</span><h2>Describe the problem. Get a safer next step.</h2><p class="muted section-copy">The guide uses your symptoms, history and optional report text to suggest a care level and specialist category. It does not diagnose disease, prescribe medicine, or replace a doctor.</p></div>
+        <div class="privacy-badge">🔒 Health answers are not saved to CareLens data files</div>
+      </div>
+      <div class="guide-layout">
+        <form id="careGuideForm" class="guide-form">
+          <div class="guide-callout"><strong>Emergency?</strong><span>If you have severe chest pain, serious breathing difficulty, stroke signs, heavy bleeding, loss of consciousness or another life-threatening emergency, go to the nearest emergency department or call local emergency services / Rescue 1122 where available.</span></div>
+          <label>What problem or symptoms are you facing? *<textarea id="guideSymptoms" rows="4" required placeholder="Example: fever for 3 days, cough, shortness of breath when walking..."></textarea></label>
+          <div class="form-row three"><label>Age<input id="guideAge" type="number" min="0" max="120" placeholder="e.g. 35" /></label><label>Severity (1–10)<input id="guideSeverity" type="number" min="1" max="10" value="4" /></label><label>How long?<input id="guideDuration" placeholder="e.g. 3 days" /></label></div>
+          <label>Medical history<textarea id="guideHistory" rows="3" placeholder="Example: diabetes, high blood pressure, asthma, previous surgery..."></textarea></label>
+          <label>Medicines / allergies<textarea id="guideMeds" rows="2" placeholder="Current medicines and known allergies (optional)"></textarea></label>
+          <label>Pregnancy / postpartum information (optional)<select id="guidePregnancy"><option value="">Not applicable / prefer not to say</option><option>Pregnant</option><option>Recently postpartum</option><option>Trying to conceive</option></select></label>
+          <label>Report or lab summary<textarea id="guideReport" rows="4" placeholder="Paste key report findings or lab values. Example: Hb 9.2 g/dL, platelets 210,000..."></textarea></label>
+          <div class="report-upload"><label class="file-label">Upload text/CSV report<input id="guideReportFile" type="file" accept=".txt,.csv,.json,text/plain,text/csv,application/json" /></label><span id="reportFileNote">For this easy version, PDF/image reports are not automatically read. Paste their key findings above.</span></div>
+          <label class="check-row"><input id="guideUseLocation" type="checkbox" checked /> Use my selected/current location to suggest nearby facilities</label>
+          <button class="btn btn-primary full" type="submit">Get care routing guidance</button>
+          <p id="guideMessage" class="form-message"></p>
+        </form>
+        <aside id="guideResult" class="guide-result empty-guide">
+          <div class="guide-placeholder"><div class="guide-icon">✦</div><h3>Your guidance will appear here</h3><p>CareLens will suggest the type of care and specialist to consider, then show nearby facilities when location is available.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="providers" class="section alt">
+      <div class="section-head"><div><span class="eyebrow">Bookable demo providers</span><h2>Compare and book a sample appointment.</h2></div><div class="search"><input id="providerSearch" placeholder="Search demo hospital, area or specialty"/><button id="searchBtn" class="btn btn-primary">Search</button></div></div>
+      <div id="providerGrid" class="provider-grid"></div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="section-head"><div><span class="eyebrow">Simple process</span><h2>From symptoms to the right next step.</h2></div></div>
+      <div class="steps">
+        <article><b>1</b><h3>Describe</h3><p>Tell Care Guide your symptoms, history and relevant report findings.</p></article>
+        <article><b>2</b><h3>Route</h3><p>See a suggested care level and specialist category—not a diagnosis.</p></article>
+        <article><b>3</b><h3>Locate</h3><p>Find live nearby hospitals, clinics and doctor practices in Pakistan.</p></article>
+        <article><b>4</b><h3>Verify</h3><p>Check practitioner registration/qualifications on PM&DC and contact the facility.</p></article>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section dashboard-section">
+      <div class="section-head"><div><span class="eyebrow">Patient dashboard</span><h2>My Care</h2></div><p id="dashboardHint">Sign in with the demo account to view appointments.</p></div>
+      <div id="dashboardContent" class="dashboard-empty">No dashboard data yet.</div>
+    </section>
+  </main>
+
+  <footer><strong>CareLens</strong><span>Portfolio healthcare navigation demo. Not medical advice, diagnosis, treatment, or an emergency service. Live map listings require verification.</span></footer>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden"></div>
+  <section id="loginModal" class="modal hidden" aria-modal="true" role="dialog">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <span class="eyebrow">Demo patient</span><h2>Sign in to My Care</h2><p class="muted">Use the ready-made account below.</p>
+    <label>Email<input id="loginEmail" value="demo@carelens.health" /></label>
+    <label>Password<input id="loginPassword" type="password" value="CareLens123!" /></label>
+    <button id="loginBtn" class="btn btn-primary full">Sign in</button><p id="loginMessage" class="form-message"></p>
+  </section>
+
+  <section id="bookingModal" class="modal hidden" aria-modal="true" role="dialog">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <span class="eyebrow">Appointment</span><h2 id="bookingTitle">Book appointment</h2>
+    <form id="bookingForm">
+      <input type="hidden" id="bookingProviderId" />
+      <label>Medical service<select id="bookingService" required></select></label>
+      <label>Patient name<input id="patientName" value="Demo Patient" required /></label>
+      <div class="form-row"><label>Date<input id="bookingDate" type="date" required /></label><label>Time<select id="bookingTime"><option>09:00 AM</option><option>11:30 AM</option><option>02:00 PM</option><option>04:30 PM</option><option>06:00 PM</option></select></label></div>
+      <button class="btn btn-primary full" type="submit">Confirm appointment</button><p id="bookingMessage" class="form-message"></p>
+    </form>
+  </section>
+
+  <section id="paymentModal" class="modal hidden" aria-modal="true" role="dialog">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <span class="eyebrow">Demo checkout</span><h2>Pay for appointment</h2><p class="muted">No real money is charged and no payment credentials are stored.</p>
+    <input type="hidden" id="paymentBookingId" />
+    <label>Payment method<select id="paymentMethod"><option>Demo Card</option><option>Mobile Wallet Demo</option><option>Bank Transfer Demo</option></select></label>
+    <button id="payBtn" class="btn btn-primary full">Complete demo payment</button><p id="paymentMessage" class="form-message"></p>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
